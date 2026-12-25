@@ -6,10 +6,13 @@ cur = conn.cursor()
 
 # Region table
 cur.execute("" \
-"CREATE TABLE IF NOT EXISTS Table(" \
+"CREATE TABLE IF NOT EXISTS Region(" \
 "id INTEGER PRIMARY KEY AUTOINCREMENT," \
 "name TEXT NOT NULL," \
-"parentRegionId)")
+"parentRegionId INTEGER," \
+"versionGroupId INTEGER NOT NULL" \
+"FOREIGN KEY (verionGroupId) REFERENCES " \
+"FOREIGN KEY (parentRegionId) REFERENCES Region(id))")
 
 # Example Game table (matches the @Entity Game)
 cur.execute("" \
